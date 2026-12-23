@@ -97,6 +97,13 @@ e a avaliação de seu desempenho em malha fechada.
 O grupo adota critérios de sobressinal, tempo de acomodação em uma faixa de
 $\pm 2\%$ da referência e erro médio em regime.
 
+\textbf{Ensaios em hardware físico.} O controlador foi executado no STM32H723,
+acionando o motor da bancada PICDEM, e todos os resultados experimentais deste
+relatório foram medidos nesse equipamento. O repositório inclui também uma
+bancada virtual, um simulador criado para que os integrantes sem acesso ao
+hardware físico pudessem contribuir com o projeto. Nenhum dado experimental
+apresentado aqui vem desse simulador, e ele não substitui a validação física.
+
 \section{Desenvolvimento}
 
 \subsection{Identificação experimental da planta}
@@ -263,6 +270,25 @@ $k$, $r[k]$, $y[k]$ e $u[k]$, além do instante da amostra, da saturação,
 do contador e período do sensor e dos sinais de partida e perturbação.
 O índice de início confirmado pelo firmware serve de referência temporal
 para calcular as métricas e comparar as respostas.
+
+\subsubsection{Monitoramento em tempo real em Python}
+
+A aplicação desktop é escrita em Python. A biblioteca \texttt{pyserial}
+recebe os pacotes pela porta serial, e a \texttt{matplotlib}, incorporada a
+uma interface \texttt{PySide6}, atualiza os gráficos durante a aquisição.
+São exibidos $r[k]$, a saída medida $y[k]$ e a atuação $u[k]$, e as amostras
+saturadas recebem marcadores vermelhos quando ocorrem. O projeto do
+controlador e a referência linear usam \texttt{python-control} 0.10.2.
+A Figura~\ref{fig:tela} mostra a tela da mudança de referência, reaberta a
+partir da sessão salva do ensaio.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.92\linewidth]{10-tela-aplicacao.png}
+  \caption{Aplicação em Python com a sessão da bancada reaberta, sem a placa
+    conectada.}
+  \label{fig:tela}
+\end{figure}
 
 \FloatBarrier
 \input{resultados.tex}
