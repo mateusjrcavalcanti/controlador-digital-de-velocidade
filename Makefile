@@ -18,7 +18,7 @@ FIRMWARE_REV_cmsis_device_h7 := 693f8f0a37e7396b234e177f7570b818de0f45bd
 FIRMWARE_REV_stm32h7xx_hal_driver := 983e052cab4ff085978aaa7c598911b97561970c
 FIRMWARE_REV_stm32_mw_usb_device := 6ca0212fa43dc48af532c31283b09446cd39e6e5
 
-.PHONY: help setup run reproduce report relatorio relatorio-build entrega review executable distribution firmware firmware-deps flash $(FIRMWARE_DEP_TARGETS)
+.PHONY: help setup run reproduce report relatorio relatorio-build entrega review executable distribution firmware firmware-deps flash simulador $(FIRMWARE_DEP_TARGETS)
 
 help:
 	@printf '%s\n' \
@@ -35,6 +35,7 @@ help:
 	  'make firmware-deps  Prepara as dependências ST nas revisões fixadas' \
 	  'make firmware       Compila o binário ARM para a placa STM32H723' \
 	  'make flash          Salva backup, atualiza por USB e valida a conexão' \
+	  'make simulador      Gera a bancada virtual em HTML (requer requirements-simulador.txt)' \
 	  'DATA_DIR define a pasta de dados da aplicação e dos exportadores' \
 	  'Use ARGS para opções extras, por exemplo: make run ARGS="--port /dev/ttyACM0"'
 
@@ -105,3 +106,6 @@ firmware: firmware-deps
 
 flash: firmware
 	"$(PY)" -m app.hardware.dfu $(ARGS)
+
+simulador:
+	"$(PY)" simulador/gerar.py $(ARGS)
