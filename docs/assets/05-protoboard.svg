@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="665" viewBox="0 0 660 665" role="img" aria-label="Circuito completo da protoboard">
+<title>Circuito completo da protoboard</title><rect width="100%" height="100%" fill="white"/>
+<text x="24" y="32" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="21">Circuito completo da protoboard</text>
+<text x="24" y="159" text-anchor="start" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="16">PA2 · PWM</text>
+<polyline points="24,190 216,190" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="86" y="185" width="36" height="10" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="104" y="179" text-anchor="middle" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">4,7 kΩ</text>
+<circle cx="166" cy="190" r="3.6" fill="#203642"/>
+<polyline points="166,190 166,244" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="161" y="203" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="178" y="223" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">10 kΩ</text>
+<polyline points="154,244 178,244" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="158,249 174,249" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="162,254 170,254" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,173 216,207" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,181 240,166 240,152" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,199 240,214 240,244" fill="none" stroke="#203642" stroke-width="2"/>
+<path d="M240,214 l-12,-2 5,-7 z" fill="#203642"/>
+<text x="252" y="195" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">Q1 · BC547</text>
+<polyline points="228,244 252,244" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="232,249 248,249" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="236,254 244,254" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="240,152 240,80" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="232,80 248,80" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="240" y="72" text-anchor="middle" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="15">+5 V</text>
+<rect x="235" y="99" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="252" y="119" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">1 kΩ</text>
+<circle cx="240" cy="152" r="3.6" fill="#203642"/>
+<polyline points="484,173 484,207" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="484,181 508,166 508,152" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="484,199 508,214 508,244" fill="none" stroke="#203642" stroke-width="2"/>
+<path d="M508,214 l-12,-2 5,-7 z" fill="#203642"/>
+<text x="520" y="195" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">Q2 · BC547</text>
+<polyline points="496,244 520,244" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="500,249 516,249" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="504,254 512,254" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="508,152 508,80" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="500,80 516,80" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="508" y="72" text-anchor="middle" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="15">+5 V</text>
+<rect x="503" y="99" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="520" y="119" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">1 kΩ</text>
+<circle cx="508" cy="152" r="3.6" fill="#203642"/>
+<polyline points="240,152 425,152 425,190 484,190" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="315" y="147" width="36" height="10" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="333" y="141" text-anchor="middle" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">4,7 kΩ</text>
+<polyline points="508,152 628,152" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="628" y="141" text-anchor="end" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="15">J1 N2</text>
+<text x="24" y="394" text-anchor="start" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="16">PA1 · habilitação</text>
+<polyline points="24,425 216,425" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="86" y="420" width="36" height="10" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="104" y="414" text-anchor="middle" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">4,7 kΩ</text>
+<circle cx="166" cy="425" r="3.6" fill="#203642"/>
+<polyline points="166,425 166,479" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="161" y="438" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="178" y="458" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">10 kΩ</text>
+<polyline points="154,479 178,479" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="158,484 174,484" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="162,489 170,489" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,408 216,442" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,416 240,401 240,387" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,434 240,449 240,479" fill="none" stroke="#203642" stroke-width="2"/>
+<path d="M240,449 l-12,-2 5,-7 z" fill="#203642"/>
+<text x="252" y="430" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">Q3 · BC547</text>
+<polyline points="228,479 252,479" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="232,484 248,484" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="236,489 244,489" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="240,387 240,315" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="232,315 248,315" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="240" y="307" text-anchor="middle" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="15">+5 V</text>
+<rect x="235" y="334" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="252" y="354" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">1 kΩ</text>
+<circle cx="240" cy="387" r="3.6" fill="#203642"/>
+<polyline points="484,408 484,442" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="484,416 508,401 508,387" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="484,434 508,449 508,479" fill="none" stroke="#203642" stroke-width="2"/>
+<path d="M508,449 l-12,-2 5,-7 z" fill="#203642"/>
+<text x="520" y="430" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">Q4 · BC547</text>
+<polyline points="496,479 520,479" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="500,484 516,484" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="504,489 512,489" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="508,387 508,315" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="500,315 516,315" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="508" y="307" text-anchor="middle" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="15">+5 V</text>
+<rect x="503" y="334" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="520" y="354" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">1 kΩ</text>
+<circle cx="508" cy="387" r="3.6" fill="#203642"/>
+<polyline points="240,387 425,387 425,425 484,425" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="315" y="382" width="36" height="10" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="333" y="376" text-anchor="middle" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">4,7 kΩ</text>
+<polyline points="508,387 628,387" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="628" y="376" text-anchor="end" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="15">J1 P1</text>
+<text x="24" y="530" text-anchor="start" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="16">J7 Optical</text>
+<polyline points="24,542 475,542" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="146" y="537" width="36" height="10" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="164" y="531" text-anchor="middle" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">R1 · 4,7 kΩ</text>
+<circle cx="286" cy="542" r="3.6" fill="#203642"/>
+<polyline points="286,542 286,606" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="281" y="559" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="298" y="579" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">R2 · 7,5 kΩ</text>
+<polyline points="274,606 298,606" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="278,611 294,611" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="282,616 290,616" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="475" y="530" text-anchor="end" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="16">PA0</text>
+<text x="24" y="648" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">+5 V = VDD da PICDEM. Todos os símbolos de terra pertencem ao mesmo GND.</text>
+</svg>

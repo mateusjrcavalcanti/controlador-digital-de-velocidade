@@ -1,0 +1,284 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=3cm,left=3cm,bottom=2cm,right=2cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,setspace}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../docs/results/20261223T154811_1bce0577/figures/}{../docs/assets/}{figuras/}}
+
+\newcommand{\tituloRelatorio}{Projeto e validação experimental de um controlador digital de velocidade}
+\newcommand{\instituicao}{Universidade Federal do Vale do São Francisco}
+\newcommand{\autores}{Hellian Sampaio Silva Peixinho\\
+Mateus Junior de Macedo Cavalcanti\\
+Paulo Henrique de Farias Martins}
+\newcommand{\localAno}{Juazeiro -- BA\\2026}
+\newcommand{\trabalho}{Relatório técnico do Grupo G2 apresentado à disciplina
+Sistemas de Controle II como parte da avaliação final.\\[0.5em]
+Docente: Juracy Emanuel Magalhães da Franca.}
+\hypersetup{pdftitle={Projeto e validação experimental de um controlador digital de velocidade},
+pdfauthor={Grupo G2}}
+
+% Adaptação para trabalho de disciplina com base no Apêndice D do Manual do SIBI/UNIVASF:
+% https://portais.univasf.edu.br/sibi/manual_de_normalizacao_versao_20231.pdf#page=106
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{1.25cm}
+\onehalfspacing
+
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+  \centering
+  % Marca simplificada oficial: https://portais.univasf.edu.br/imagens/logo_univasf_2019_350.png
+  \includegraphics[width=3.6cm]{marca-univasf.png}\par
+  \vspace{0.65cm}
+  \instituicao\\Colegiado de Engenharia de Computação\par
+  \vspace{1.4cm}
+  \autores\par
+  \vfill
+  {\Large\bfseries \tituloRelatorio\par}
+  \vfill
+  \localAno
+\end{titlepage}
+
+\begin{titlepage}
+  \centering
+  \instituicao\\Colegiado de Engenharia de Computação\\
+  Sistemas de Controle II\par
+  \vfill
+  {\Large\bfseries \tituloRelatorio\par}
+  \vspace{1.5cm}
+  \autores\par
+  \vspace{1.5cm}
+  \hfill\begin{minipage}{.55\textwidth}
+    \singlespacing
+    \trabalho
+  \end{minipage}\par
+  \vfill
+  \localAno
+\end{titlepage}
+
+\section*{Resumo}
+\begin{singlespace}
+O trabalho investiga o controle de velocidade do motor de corrente contínua
+do kit PICDEM Mechatronics. A identificação usa degraus de PWM em malha aberta
+e um ciclo reservado para verificar a previsão de um modelo discreto.
+Um controlador PI é projetado por alocação de polos e avaliado em simulação,
+com a dinâmica do motor e a medição por pulsos. O STM32 executa o controle
+na bancada e a aplicação Python registra a telemetria. A previsão livre do
+modelo discreto no ciclo reservado alcançou FIT de 91,42\% e RMSE de
+30,27~RPM. Na partida real para 913,50~RPM, o sobressinal foi de 1,12\%,
+o tempo de acomodação foi de 0,289~s e o erro médio em regime foi de
+$-0{,}84$~RPM. A mudança de referência também atendeu aos requisitos.
+Após a retirada de uma perturbação programada no PWM, a resposta voltou à
+faixa de acomodação em 0,159~s.
+
+\medskip
+\noindent\textbf{Palavras-chave:} controle digital. identificação experimental.
+controle de velocidade.
+
+\end{singlespace}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{3}
+\pagestyle{myheadings}
+
+\section{Introdução}
+
+Este é o trabalho final de Sistemas de Controle II, desenvolvido de acordo
+com as especificações do Grupo G2 \cite{franca2026enunciado}. Na Modalidade A,
+o controle é executado em uma planta física: o STM32 regula a velocidade do
+motor da bancada PICDEM. O Caminho 1 abrange a identificação experimental da
+planta a partir de ensaios em malha aberta, o projeto discreto do controlador
+e a avaliação de seu desempenho em malha fechada.
+O grupo adota critérios de sobressinal, tempo de acomodação em uma faixa de
+$\pm 2\%$ da referência e erro médio em regime.
+
+\section{Desenvolvimento}
+
+\subsection{Identificação experimental da planta}
+
+O sensor óptico fornece pulsos cuja separação temporal $\Delta t$ é medida
+pelo STM32. A velocidade de rotação, em RPM, é dada por
+\[
+  \mathrm{RPM} = \frac{60}{\mathrm{PPR}\,\Delta t},
+\]
+em que PPR é o número de pulsos por volta e $\Delta t$ é o intervalo entre
+pulsos consecutivos, em segundos.
+A caracterização percorre patamares crescentes e decrescentes de PWM para
+observar partida, sustentação e a relação entre duty e velocidade.
+
+O ensaio de identificação aplica dois ciclos de degraus. O primeiro fornece
+os dados do ajuste. A resposta do segundo é usada para avaliar a capacidade
+de previsão do modelo com entradas medidas que ficaram fora do ajuste.
+
+O ajuste por mínimos quadrados usa o modelo
+\[
+  y[k+1] = a\,y[k] + b\,u[k] + c .
+\]
+O termo $c$ participa da previsão de RPM absoluta. Para variações ao redor de
+um ponto de operação, a função de transferência é
+\[
+  G_p(z)=\frac{b}{z-a}.
+\]
+O erro da previsão livre no ciclo reservado é expresso por FIT e RMSE. A
+simulação da malha também usa a curva estática e uma estimativa da constante
+de tempo física obtida pelos intervalos de pulso, para representar separadamente
+a dinâmica do motor e a retenção da medida entre eventos.
+
+\subsection{Projeto do controlador digital}
+
+O período de amostragem $T_s$ é escolhido com base na dinâmica observada na
+caracterização. No modelo de projeto, o PI discreto tem a forma
+\[
+  D(z)=\frac{q_0z+q_1}{z-1}.
+\]
+A equação característica em realimentação unitária é
+\[
+  (z-a)(z-1)+b(q_0z+q_1)=0.
+\]
+Para obter um PI nominal, comparam-se os coeficientes de seu polinômio
+característico com os de $(z-p)^2$, com
+$p=\exp(-6T_s/T_{\mathrm{acom}})$. Disso resultam
+\[
+  q_0=\frac{a+1-2p}{b},
+  \qquad
+  q_1=\frac{p^2-a}{b}.
+\]
+A análise nominal verifica os polos no círculo unitário
+\cite{fadali2013}. A sintonia avalia combinações dos ganhos proporcional e
+integral em simulação, com a medição por pulsos, a curva do motor e a saturação.
+
+\subsubsection*{Equação a diferenças}
+
+Com $e[k]=r[k]-y[k]$, o PI calcula a atuação pela equação
+\[
+  u[k]=u[k-1]+q_0e[k]+q_1e[k-1].
+\]
+A atuação é limitada ao intervalo configurado. Durante a partida, o PWM é
+inicializado pela curva estática até que a leitura por pulsos permita a
+transferência para o PI. A transferência inicializa a saída e o erro anteriores
+a partir das condições observadas nesse instante.
+
+\subsection{Implementação em hardware e telemetria}
+
+\subsubsection{Placas da bancada}
+
+A PICDEM Mechatronics DM163029, da Microchip, é uma placa didática para
+experimentos com sensores e atuadores. O kit reúne um motor CC com
+escovas, estágio de potência em ponte H, proteção contra sobrecorrente
+e sensor óptico de velocidade. Os pontos de conexão permitem interligar
+sensores e circuitos de acionamento por jumpers \cite{microchip51557c}.
+
+A WeAct MiniSTM32H723 usa o microcontrolador STM32H723VGT6, com núcleo
+Arm Cortex-M7 de 32~bits, unidade de ponto flutuante, 1~MiB de memória
+Flash e 564~KiB de SRAM. O componente admite até 550~MHz. O firmware do
+projeto configura 400~MHz a partir do cristal de 25~MHz e da PLL. Entre
+os recursos do microcontrolador estão temporizadores para captura e
+PWM, conversores analógico-digitais e interfaces seriais. A placa
+expõe os pinos de entrada e saída em barras de conectores, dispõe de
+USB-C e oferece uma interface SWD para depuração
+\cite{st-stm32h723,weact-ministm32h723}.
+
+A Figura~\ref{fig:bancada} identifica as placas e a protoboard.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=3.5cm,width=.30\linewidth,keepaspectratio]{09-foto-stm32.jpeg}\hfill
+  \includegraphics[height=3.5cm,width=.30\linewidth,keepaspectratio]{08-foto-protoboard.jpeg}\hfill
+  \includegraphics[height=3.5cm,width=.30\linewidth,keepaspectratio]{07-foto-picdem.jpeg}
+  \caption{Da esquerda para a direita, placa WeAct STM32H723VGT6,
+    protoboard de condicionamento e kit PICDEM. Fonte: fotografias do grupo.}
+  \label{fig:bancada}
+\end{figure}
+
+\subsubsection{Condicionamento de sinais entre 3,3~V e 5~V}
+
+Os sinais de comando saem do STM32 no domínio de 3,3~V e são
+adaptados ao domínio de 5~V da PICDEM. A WeAct recebe alimentação
+pela USB e a PICDEM usa uma fonte separada de 5~V. As placas
+compartilham o GND. O barramento de 5~V da PICDEM alimenta os
+resistores de coletor dos conversores montados na protoboard.
+
+Cada canal usa dois transistores NPN BC547 em emissor comum. O
+resistor de base é de 4,7~k$\Omega$ em cada estágio e o coletor é
+ligado a 5~V por um resistor de 1~k$\Omega$. Um resistor de
+10~k$\Omega$ mantém a base do primeiro estágio referenciada ao GND
+quando a saída do STM32 está em alta impedância. Quando a entrada
+do primeiro estágio está em nível alto, Q1 conduz e leva o
+coletor ao nível baixo. Quando Q1 corta, o resistor eleva a tensão
+do coletor e o nível alto aciona Q2. O segundo estágio inverte
+novamente o sinal, restaurando a polaridade do PWM no domínio
+de 5~V. A Figura~\ref{fig:conversor} mostra esse percurso de PA2
+até J1 N2. Na habilitação, Q3 e Q4 repetem a mesma topologia entre
+PA1 e J1 P1. Os dois comandos são ativos em nível alto.
+
+% As figuras vetoriais abaixo foram exportadas dos SVGs de docs/assets/.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{02-conversor-bc547.pdf}
+  \caption{Canal de PWM com dois estágios inversores BC547.}
+  \label{fig:conversor}
+\end{figure}
+
+No sentido da PICDEM para o STM32, os pulsos do sensor óptico
+saem de J7 Optical e chegam a PA0 por um divisor resistivo.
+O resistor de 4,7~k$\Omega$ fica entre J7 e PA0. O de
+7,5~k$\Omega$ liga PA0 ao GND, como mostra a Figura~\ref{fig:divisor}.
+Para um nível alto de 5~V na entrada, a tensão nominal em PA0 é
+\[
+  V_{\mathrm{PA0}}=5\,\mathrm{V}\,\frac{7{,}5}{4{,}7+7{,}5}
+                   \approx 3{,}07\,\mathrm{V}.
+\]
+A Figura~\ref{fig:protoboard} reúne os dois canais de saída e o
+divisor no esquema completo da protoboard.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.84\linewidth]{04-divisor-sensor.pdf}
+  \caption{Divisor resistivo entre a saída do sensor óptico J7 e a entrada PA0.}
+  \label{fig:divisor}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.90\linewidth]{05-protoboard.pdf}
+  \caption{Circuito da protoboard com os canais de PWM, habilitação e leitura do sensor.}
+  \label{fig:protoboard}
+\end{figure}
+
+\subsubsection{Recursos usados pelo firmware}
+
+O TIM2 registra os intervalos entre bordas. Na interrupção do TIM6, o
+firmware lê a medida, calcula a atuação, escreve o PWM, atualiza os estados
+e enfileira a telemetria. O TIM2 usa um contador de 32~bits a 1~MHz,
+e o TIM15 gera PWM de 1~kHz em PA2. O envio USB ocorre no laço principal.
+
+A aplicação desktop usa USB CDC. Os comandos usam ASCII com identificador,
+as confirmações usam JSON e as amostras usam CSV. A aplicação registra
+$k$, $r[k]$, $y[k]$ e $u[k]$, além do instante da amostra, da saturação,
+do contador e período do sensor e dos sinais de partida e perturbação.
+O índice de início confirmado pelo firmware serve de referência temporal
+para calcular as métricas e comparar as respostas.
+
+\FloatBarrier
+\input{resultados.tex}
+
+\begin{samepage}
+  \section{Entregáveis}
+  \begin{itemize}
+    \item \href{https://youtu.be/VQgqhqfv-lw}{\underline{Vídeo de demonstração da bancada no YouTube}}.
+    \item \href{https://github.com/mateusjrcavalcanti/controlador-digital-de-velocidade}{\underline{Código-fonte no GitHub}} e
+      \href{https://github.com/mateusjrcavalcanti/controlador-digital-de-velocidade/releases/latest/download/codigo-fonte.zip}{\underline{download de \texttt{codigo-fonte.zip}}}.
+    \item Dados da execução e figuras no arquivo \texttt{g2-dados.zip}.
+  \end{itemize}
+\end{samepage}
+
+\phantomsection
+\addcontentsline{toc}{section}{Referências}
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}

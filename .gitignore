@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+experiments/runs/
+experiments/final/
+firmware/build/
+firmware/vendor/
+firmware/backups/
+experiments/calibrations/
+experiments/reviews/
+experiments/deliveries/
+relatorio/build/
+dist/

@@ -1,0 +1,228 @@
+\subsection{Resultados e discussão}
+
+Os ensaios de bancada foram realizados em 23 de dezembro de 2026.
+As medições em malha aberta serviram para identificar a dinâmica do
+motor e verificar a previsão do modelo. Em malha fechada, foram
+avaliadas a partida, a mudança de referência e a recuperação após
+uma perturbação no PWM.
+
+\subsubsection{Caracterização e validação da planta}
+
+O valor adotado de 2~PPR veio de uma calibração anterior do mesmo conjunto
+motor e sensor. Nas três repetições de cinco voltas, foram contados 10, 9 e
+10 pulsos. A mediana das três razões entre pulsos e voltas foi de 2~PPR.
+A caracterização usou $T_s=20$~ms e patamares de PWM espaçados de 12,5
+pontos percentuais. A primeira rotação na subida foi observada em 37,5\%,
+enquanto na descida o movimento se manteve até o patamar de 25\%. A
+maior velocidade média entre os patamares foi de 1\,903,12~RPM. A
+Figura~\ref{fig:caracterizacao} mostra que a rotação a 25\% depende de o
+motor já estar em movimento.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.87\linewidth]{6.png}
+  \caption{Caracterização estática do motor nas varreduras de subida e descida do PWM.}
+  \label{fig:caracterizacao}
+\end{figure}
+
+Para a identificação dinâmica, adotou-se $T_s=9{,}33327$~ms com base na
+estimativa preliminar de 140~ms obtida na caracterização. Foram aplicados
+quatro patamares alternados de 37,5\% e 70\%, com duração nominal de 4~s
+cada. O primeiro ciclo forneceu 861 amostras para o ajuste e o
+segundo, 862 para validação. A Figura~\ref{fig:malha-aberta} registra os
+dois ciclos. Os índices amostrais foram consecutivos neste ensaio.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.88\linewidth]{9.png}
+  \caption{Telemetria em malha aberta durante os ciclos de ajuste e validação.}
+  \label{fig:malha-aberta}
+\end{figure}
+
+Para $u$ expresso como fração do PWM e $y$ em RPM, o modelo ajustado foi
+\[
+  y[k+1]=0{,}9157652\,y[k]+190{,}9009\,u[k]-8{,}745429 .
+\]
+Na previsão livre do segundo ciclo, o modelo partiu da última medida do
+trecho de ajuste e usou a própria saída prevista a cada passo seguinte.
+Para os resíduos $e_i=y_i-\hat y_i$, calculou-se
+\[
+  \mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^N e_i^2},
+  \qquad
+  \mathrm{FIT}=100\left(1-\frac{\lVert y-\hat y\rVert_2}
+                                   {\lVert y-\bar y\rVert_2}\right).
+\]
+O FIT de 91,42\% superou o mínimo de 70\%. O RMSE de 30,27~RPM equivaleu
+a 4,09\% da excursão de 740,14~RPM, dentro do limite de 10\%. A
+Figura~\ref{fig:validacao} mostra a previsão e a velocidade medida no
+trecho reservado.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.87\linewidth]{12.png}
+  \caption{Previsão livre do modelo discreto no segundo ciclo, reservado para validação.}
+  \label{fig:validacao}
+\end{figure}
+
+A constante de tempo equivalente do modelo discreto foi de 106,07~ms.
+Para a simulação com sensor por eventos, estimou-se também uma dinâmica
+física de primeira ordem a partir da integral da velocidade entre bordas,
+cujo valor corresponde a $60/\mathrm{PPR}$ quando a velocidade está em
+RPM e o tempo em segundos. Esse ajuste usou 294 intervalos de pulso e
+resultou em constante de tempo de 42,17~ms. Nos 301 intervalos reservados,
+a previsão da RPM média por intervalo apresentou FIT de 94,42\% e RMSE
+de 18,66~RPM. As duas avaliações medem grandezas distintas. O primeiro
+modelo usa a RPM amostrada com retenção e o segundo usa a RPM média
+entre bordas.
+
+\FloatBarrier
+\subsubsection{Controlador selecionado}
+
+Com os parâmetros da planta e o limite de acomodação de 0,42426~s,
+a alocação nominal forneceu um polo duplo em $p=0{,}87635$. A busca
+em simulação variou independentemente os ganhos proporcional e
+integral, com refinamento local. O controlador escolhido usou fatores
+de 0,50 e 0,80 sobre os respectivos ganhos nominais. A simulação
+verificou 20 fases iniciais do sensor, tanto para a partida quanto para
+a mudança de referência. Entre as partidas simuladas, o maior
+sobressinal foi de 3,30\% e o maior tempo de acomodação, de 0,308~s.
+
+O controlador enviado ao STM32 foi
+\[
+  D(z)=\frac{4{,}51140435\cdot 10^{-4}z - 3{,}87064579\cdot 10^{-4}}{z-1}.
+\]
+Os polos da malha fechada nominal ficaram em
+$z=0{,}91482\pm j\,0{,}07055$, com módulo de aproximadamente 0,91754.
+O zero do PI ficou em $z=0{,}85797$. A Figura~\ref{fig:polos} mostra os
+polos da malha fechada e o zero do PI em relação ao círculo unitário.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.67\linewidth]{15.png}
+  \caption{Polos da malha fechada nominal e zero do controlador PI.}
+  \label{fig:polos}
+\end{figure}
+
+O comando inicial foi de 43,02\% de PWM, obtido da curva estática.
+Após duas bordas com período válido, o firmware transferiu o comando
+para o PI com os estados de saída e erro inicializados. A atuação ficou
+limitada de 0 a 100\% durante os ensaios.
+
+\FloatBarrier
+\subsubsection{Desempenho em malha fechada}
+
+A partida foi avaliada para a referência de 913,50~RPM. No ensaio
+seguinte, a referência foi elevada de 913,50 para 1\,522,50~RPM
+antes da perturbação. Fixaram-se limites de 5\% de sobressinal,
+0,42426~s para acomodação na faixa de $\pm 2\%$ da referência e
+2~RPM de erro médio em regime em valor absoluto. O sobressinal foi
+normalizado pela amplitude do degrau. O tempo de pico foi registrado para
+caracterizar o transitório. O erro em regime é a referência menos a média
+dos últimos 10\% das amostras de cada resposta.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Desempenho das respostas antes da perturbação.}
+  \label{tab:desempenho}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Resposta & Sobressinal (\%) & $T_p$ (s) & $T_{\mathrm{acom}}$ (s) & Erro (RPM) \\
+    \midrule
+    Partida simulada$^{\mathrm{a}}$ & 0,77 & 0,177 & 0,308 & $+0{,}002$ \\
+    Partida real & 1,12 & 0,187 & 0,289 & $-0{,}839$ \\
+    Mudança de referência real & 1,87 & 1,120 & 0,289 & $+0{,}229$ \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{.96\linewidth}{\footnotesize
+    $^{\mathrm{a}}$ Caso com fase inicial de sensor 0,05, usado na
+    comparação alinhada com a bancada.}
+\end{table}
+
+As três respostas da Tabela~\ref{tab:desempenho} atenderam aos
+limites, com 0\% de amostras saturadas. Na mudança de referência, o
+pico ocorreu após a acomodação, dentro da faixa de 2\%. A
+Figura~\ref{fig:comparacao} sobrepõe a partida medida e a simulada. A
+simulação foi interpolada nos instantes da telemetria, a partir do
+índice de início confirmado pelo firmware e apenas no intervalo
+comum de 5,992~s. O RMSE entre as curvas foi de 40,12~RPM. A
+comparação mostra diferença na forma do transitório apesar de os tempos
+de acomodação serem próximos.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.90\linewidth]{21.png}
+  \caption{Partidas real e simulada alinhadas ao primeiro instante de atuação.}
+  \label{fig:comparacao}
+\end{figure}
+
+A Figura~\ref{fig:perturbacao} mostra a mudança de referência e o
+ensaio de rejeição à perturbação. O comando reduziu em 5 pontos
+percentuais o PWM calculado pelo PI durante 1~s. A telemetria confirmou
+o viés em 107 amostras consecutivas. Após a retirada do viés, a resposta
+se acomodou em 0,159~s, com desvio máximo de 49,00~RPM em relação à
+referência no trecho de recuperação e erro médio final de 0,089~RPM.
+A perturbação foi aplicada no sinal de atuação.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.90\linewidth]{20.png}
+  \caption{Mudança de referência e recuperação após a perturbação no PWM.}
+  \label{fig:perturbacao}
+\end{figure}
+
+\subsubsection{Efeitos práticos e limitações do ensaio}
+
+\textbf{Saturação e dispersão.} Nenhuma amostra dos ensaios reais em
+malha fechada foi marcada como saturada. Na partida para 913,50~RPM,
+as 64 amostras do trecho final, usadas para estimar o erro em regime,
+tiveram média de 914,34~RPM, desvio padrão amostral de 6,01~RPM e
+valores entre 907,80 e 922,68~RPM. A pequena diferença entre a referência
+e a média convive, portanto, com oscilações nas leituras instantâneas.
+A telemetria reúne os efeitos da medição, do ruído e da variação real
+da rotação sem isolá-los.
+
+\textbf{Quantização.} Com 2~PPR, os intervalos nominais entre bordas
+são de 32,84~ms a 913,50~RPM e 19,70~ms a 1\,522,50~RPM.
+Pela relação $y=60/(\mathrm{PPR}\,\Delta t)$, um incremento de
+$1~\mu\mathrm{s}$ em $\Delta t$, correspondente a uma contagem
+do TIM2, altera a estimativa em cerca de 0,028~RPM e 0,077~RPM,
+respectivamente. Essa estimativa descreve a resolução do temporizador
+nesses pontos. Na partida, o sensor ainda precisa de duas bordas para
+obter um período válido.
+
+\textbf{Atraso e temporização.} Os intervalos nominais entre bordas
+equivalem a cerca de 3,5 e 2,1 períodos de controle, respectivamente.
+A leitura pode se repetir em vários ciclos e mudar só após uma nova
+borda, conforme a fase do sensor. A simulação representa essa retenção.
+Na bancada, os dois ensaios em malha fechada registraram intervalos de
+9,333~ms entre amostras, na resolução dos registros. O firmware atualiza
+o PWM na interrupção antes de enfileirar a telemetria. Os registros
+comprovam a cadência amostral nesses ensaios. O tempo entre a leitura
+e a mudança efetiva do sinal de PWM não foi medido separadamente.
+
+Uma tentativa anterior da caracterização foi interrompida pelo watchdog
+de comunicação. As curvas e os indicadores aqui discutidos são os das
+etapas aceitas da sessão FINAL. A caracterização aceita registrou 14
+amostras ausentes entre a primeira e a última amostra. A identificação e
+os dois ensaios em malha fechada apresentaram índices consecutivos.
+
+A validação foi limitada à bancada e aos níveis de PWM e de referência
+ensaiados. A perturbação quantifica a resposta a um viés conhecido de
+PWM. Mudanças de carga mecânica precisariam de um ensaio próprio.
+
+\section{Considerações finais}
+
+A identificação em malha aberta forneceu um modelo discreto que
+atendeu ao critério de previsão no ciclo reservado. O PI implementado
+no STM32 atendeu na bancada aos limites adotados de sobressinal,
+acomodação e erro médio em regime, na partida e na mudança de
+referência. Na partida real, a resposta se acomodou em 0,289~s com
+sobressinal de 1,12\%. Na etapa seguinte, após a retirada da perturbação
+programada, a velocidade voltou à faixa de acomodação em 0,159~s.
+A diferença de 40,12~RPM de RMSE entre as partidas real e simulada
+quantifica a aproximação do modelo naquele intervalo. A sessão e os
+arquivos que sustentam esses resultados permitem revisar a análise
+sem repetir o ensaio físico.

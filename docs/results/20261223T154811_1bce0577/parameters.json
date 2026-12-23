@@ -1,0 +1,46 @@
+{
+  "PPR": 2.0,
+  "calibration": {
+    "origin": "reused",
+    "calibration_id": "cal_15f00ebe65834068bc71bfbb26556b53",
+    "source_run_id": "20261223T135658_99b22c88",
+    "calibrated_at": "2026-12-23T14:15:18.935701+00:00"
+  },
+  "firmware": {
+    "id": 177,
+    "ok": true,
+    "firmware": "Controle Digital G2",
+    "version": "1.3.2",
+    "protocol": 2,
+    "startup_ff": true,
+    "startup_bumpless": true,
+    "actuator_disturbance": true,
+    "clock": "tim2_us"
+  },
+  "port": "/dev/ttyACM0",
+  "duty_limits": [
+    0.0,
+    1.0
+  ],
+  "Ts_preliminary": 0.02,
+  "Ts": 0.00933327,
+  "open_loop_plan": {
+    "initial": 0.375,
+    "final": 0.7,
+    "duration": 4.0,
+    "sequence": [
+      0.375,
+      0.7,
+      0.375,
+      0.7
+    ],
+    "validation": "Segundo ciclo reservado para validação dinâmica"
+  },
+  "requirements": {
+    "overshoot": 5.0,
+    "Tacom": 0.42426,
+    "steady_error": 2.0
+  },
+  "reference": 913.49904,
+  "test_reference": 1522.4984
+}

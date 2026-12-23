@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280" role="img" aria-label="Estágio inversor em emissor comum">
+<title>Estágio inversor em emissor comum</title><rect width="100%" height="100%" fill="white"/>
+<text x="24" y="32" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="21">Estágio inversor em emissor comum</text>
+<text x="24" y="178" text-anchor="start" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="16">PA2</text>
+<polyline points="24,190 216,190" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="86" y="185" width="36" height="10" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="104" y="179" text-anchor="middle" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">4,7 kΩ</text>
+<circle cx="166" cy="190" r="3.6" fill="#203642"/>
+<polyline points="166,190 166,244" fill="none" stroke="#203642" stroke-width="2"/>
+<rect x="161" y="203" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="178" y="223" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">10 kΩ</text>
+<polyline points="154,244 178,244" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="158,249 174,249" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="162,254 170,254" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,173 216,207" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,181 240,166 240,152" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="216,199 240,214 240,244" fill="none" stroke="#203642" stroke-width="2"/>
+<path d="M240,214 l-12,-2 5,-7 z" fill="#203642"/>
+<text x="252" y="195" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">Q1 · BC547</text>
+<polyline points="228,244 252,244" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="232,249 248,249" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="236,254 244,254" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="240,152 240,80" fill="none" stroke="#203642" stroke-width="2"/>
+<polyline points="232,80 248,80" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="240" y="72" text-anchor="middle" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="15">+5 V</text>
+<rect x="235" y="99" width="10" height="30" fill="white" stroke="#203642" stroke-width="2"/>
+<text x="252" y="119" text-anchor="start" fill="#203642" font-family="DejaVu Sans,sans-serif" font-size="14">1 kΩ</text>
+<circle cx="240" cy="152" r="3.6" fill="#203642"/>
+<polyline points="240,152 360,152" fill="none" stroke="#203642" stroke-width="2"/>
+<text x="360" y="141" text-anchor="end" fill="#155b73" font-family="DejaVu Sans,sans-serif" font-size="15">Coletor de Q1</text>
+</svg>
