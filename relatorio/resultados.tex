@@ -215,6 +215,26 @@ de acomodação serem próximos.
   \label{fig:comparacao}
 \end{figure}
 
+\paragraph{Comparação com a referência linear.}
+A Figura~\ref{fig:linear-real} sobrepõe a mudança de referência medida à
+simulação linear de $G_p(z)$ com $D(z)$. No intervalo de 2,06~s anterior à
+perturbação, o RMSE foi de 30,56~RPM. A bancada apresentou sobressinal de
+1,87\% e acomodação em 0,289~s, contra 5,16\% e 0,420~s na simulação. O motor
+real sobe mais depressa no início e se aproxima da referência sem o pico
+previsto, o que é compatível com uma dinâmica mais rápida que a de $G_p(z)$.
+O PWM final também difere, cerca de 73,5\% na bancada e 69,4\% na simulação,
+porque o modelo linear usa um único ganho e a curva estática do motor não é
+uma reta. No gráfico, o PWM simulado é a variação do modelo somada à média
+medida antes do degrau.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.90\linewidth]{linear_real.png}
+  \caption{Primeiro segundo da mudança de referência, na bancada e na
+    simulação linear.}
+  \label{fig:linear-real}
+\end{figure}
+
 A Figura~\ref{fig:perturbacao} mostra a mudança de referência e o
 ensaio de rejeição à perturbação. O comando reduziu em 5 pontos
 percentuais o PWM calculado pelo PI durante 1~s. A telemetria confirmou
