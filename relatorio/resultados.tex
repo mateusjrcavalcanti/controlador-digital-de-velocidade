@@ -119,6 +119,52 @@ Após duas bordas com período válido, o firmware transferiu o comando
 para o PI com os estados de saída e erro inicializados. A atuação ficou
 limitada de 0 a 100\% durante os ensaios.
 
+Com os coeficientes numéricos, a equação a diferenças programada é
+\[
+  u[k]=u[k-1]+4{,}51140435\cdot10^{-4}\,e[k]
+        -3{,}87064579\cdot10^{-4}\,e[k-1],
+\]
+com $e[k]=r[k]-y[k]$ em RPM, $u[k]$ como fração do PWM, limitado entre
+0 e 1, e $T_s=9{,}33327$~ms.
+
+\subsubsection{Resposta simulada em malha fechada}
+
+A referência linear foi calculada com \texttt{python-control}, usando apenas
+o modelo identificado $G_p(z)$ e o controlador $D(z)$, sem sensor por pulsos,
+curva estática ou saturação. A Figura~\ref{fig:simulacao-linear} representa o
+degrau de 913,50 para 1\,522,50~RPM em torno do ponto de operação. O
+sobressinal foi de 5,16\%, o tempo de pico de 0,280~s e o tempo de acomodação
+de 0,420~s, com erro nulo em regime. O sobressinal fica 0,16 ponto percentual
+\emph{acima} do limite adotado de 5\%. A acomodação atende ao limite de
+0,42426~s com pequena margem. A alocação de dois polos em $p=0{,}87635$ não
+garante ausência de sobressinal, pois o zero do PI também molda a resposta, e
+os ganhos finais foram escolhidos na simulação detalhada.
+
+A diferença em relação à simulação detalhada decorre principalmente da
+constante de tempo. Repetindo o cálculo linear com o mesmo ganho estático e o
+mesmo $D(z)$, mas com os 42,17~ms estimados pelos intervalos de pulso no lugar
+dos 106,07~ms de $G_p(z)$, o sobressinal é nulo e a acomodação é de 0,308~s.
+Na bancada, o degrau de referência apresentou 1,87\% de sobressinal, dentro
+do limite.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.88\linewidth]{linear.png}
+  \caption{Simulação linear do modelo identificado com o controlador PI.}
+  \label{fig:simulacao-linear}
+\end{figure}
+
+A Figura~\ref{fig:simulacao-detalhada} mostra a simulação detalhada da partida,
+que inclui a curva estática, a constante de tempo de 42,17~ms, a medição por
+pulsos, o PWM inicial e os limites de atuação.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.88\linewidth]{17.png}
+  \caption{Simulação detalhada da partida para 913,50~RPM.}
+  \label{fig:simulacao-detalhada}
+\end{figure}
+
 \FloatBarrier
 \subsubsection{Desempenho em malha fechada}
 
