@@ -43,6 +43,11 @@ Para $u$ expresso como fração do PWM e $y$ em RPM, o modelo ajustado foi
 \[
   y[k+1]=0{,}9157652\,y[k]+190{,}9009\,u[k]-8{,}745429 .
 \]
+Para variações em torno do ponto de operação, com $T_s=9{,}33327$~ms, a
+função de transferência discreta identificada é
+\[
+  G_p(z)=\frac{190{,}9009}{z-0{,}9157652}.
+\]
 Na previsão livre do segundo ciclo, o modelo partiu da última medida do
 trecho de ajuste e usou a própria saída prevista a cada passo seguinte.
 Para os resíduos $e_i=y_i-\hat y_i$, calculou-se
@@ -78,7 +83,13 @@ entre bordas.
 \FloatBarrier
 \subsubsection{Controlador selecionado}
 
-Com os parâmetros da planta e o limite de acomodação de 0,42426~s,
+O limite de acomodação adotado foi o maior valor entre $12\,T_s$ e quatro
+constantes de tempo do modelo identificado. Prevaleceu
+$4\times106{,}07$~ms, ou seja, 0,42426~s, o que evita exigir da malha uma
+resposta muito mais rápida que a observada na planta. Os limites de 5\% de
+sobressinal e de 2~RPM de erro em regime foram definidos pelo grupo.
+
+Com os parâmetros da planta e esse limite de acomodação,
 a alocação nominal forneceu um polo duplo em $p=0{,}87635$. A busca
 em simulação variou independentemente os ganhos proporcional e
 integral, com refinamento local. O controlador escolhido usou fatores
