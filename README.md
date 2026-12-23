@@ -52,6 +52,7 @@ make report DATA_DIR="/caminho/para/dados"
 - 🔌 [Hardware](docs/hardware.md) · montagem, condicionamento dos sinais e ocorrência de proteção na bancada.
 - 💾 [Firmware](docs/firmware.md) · controle em tempo real, gravação DFU e protocolo USB CDC.
 - 📊 [Software](docs/software.md) · roteiro experimental, reexecução, análise e arquivos produzidos.
+- 🕹️ [Bancada virtual](docs/simulador.md) · firmware original com motor simulado e comparação com os ensaios reais.
 
 <!-- EXPERIMENT_RESULTS_START -->
 
