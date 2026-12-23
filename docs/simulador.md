@@ -1,5 +1,7 @@
 # Bancada virtual
 
+> **O projeto foi validado em hardware físico.** Este simulador foi criado para que os integrantes sem acesso à placa e à bancada pudessem contribuir. Os resultados do relatório vêm dos ensaios reais, não daqui.
+
 A bancada virtual executa o arquivo original `firmware/src/g2.c` no navegador, ligado a um motor simulado. O controle, a partida, a perturbação e as proteções são os do firmware. O motor e o sensor seguem o modelo de `app/control/simulation.py`, com os parâmetros identificados na sessão FINAL.
 
 Abra [`simulador/bancada-virtual-g2.html`](../simulador/bancada-virtual-g2.html) em um navegador, a partir de uma cópia local do repositório. O arquivo funciona sem instalação e sem internet.

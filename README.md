@@ -11,6 +11,9 @@ Trabalho final de **Sistemas de Controle II**, desenvolvido pelo **Grupo G2** do
 
 A **WeAct STM32H723VGT6** controla a velocidade do motor do kit **PICDEM Mechatronics**. A aplicação desktop em Python guia os ensaios, recebe a telemetria por USB CDC e registra os resultados da bancada.
 
+> [!IMPORTANT]
+> **O projeto foi feito e validado em hardware físico** (STM32H723 e PICDEM Mechatronics). Os resultados experimentais abaixo foram medidos na bancada. A [bancada virtual](docs/simulador.md) é um complemento, criado para que os integrantes sem acesso ao hardware pudessem contribuir. Ela não gerou nenhum dado experimental.
+
 ## 🎯 Como funciona
 
 1. **Identificação.** Ensaios de PWM em malha aberta fornecem os dados para ajustar o modelo discreto do motor e verificar sua previsão em um ciclo reservado.
