@@ -69,13 +69,13 @@ class LivePlotBlock(FigureCanvasQTAgg):
         if self.rows:
             rows = self.rows; t0 = rows[0]['t']; t = [s['t']-t0 for s in rows]
             self.axes[0].plot(t, [s['y'] for s in rows], label='y[k]')
-            self.axes[0].plot(t, [s['r'] for s in rows], '--', label='r[k]')
+            if any(s['r'] for s in rows): self.axes[0].plot(t, [s['r'] for s in rows], '--', label='r[k]')
             if 'predicted' in rows[0]: self.axes[0].plot(t, [s['predicted'] for s in rows], label='Modelo')
-            self.axes[1].plot(t, [s['u'] for s in rows], label='u[k]')
+            self.axes[1].plot(t, [s['u']*100 for s in rows], label='u[k]')
             sat = [s for s in rows if s.get('sat')]
-            self.axes[1].scatter([s['t']-t0 for s in sat], [s['u'] for s in sat], s=12, color='red', label='Saturação')
+            if sat: self.axes[1].scatter([s['t']-t0 for s in sat], [s['u']*100 for s in sat], s=12, color='red', label='Saturação')
             for ax in self.axes: ax.legend(loc='upper right'); ax.grid(alpha=.25)
-        self.axes[0].set_ylabel('RPM'); self.axes[1].set_ylabel('Duty [0,1]'); self.axes[1].set_xlabel('t [s]')
+        self.axes[0].set_ylabel('RPM'); self.axes[1].set_ylabel('PWM [%]'); self.axes[1].set_xlabel('t [s]')
         self.draw_idle()
 
 
