@@ -19,6 +19,11 @@ START = '<!-- EXPERIMENT_RESULTS_START -->'
 END = '<!-- EXPERIMENT_RESULTS_END -->'
 DELIVERABLES_START = '<!-- EXPERIMENT_DELIVERABLES_START -->'
 DELIVERABLES_END = '<!-- EXPERIMENT_DELIVERABLES_END -->'
+REPOSITORY_VIDEO_URL = (
+    'https://github.com/mateusjrcavalcanti/controlador-digital-de-velocidade'
+    '/raw/refs/heads/main/video.mp4'
+)
+DRIVE_VIDEO_URL = 'https://drive.google.com/file/d/1AnE7xqxrDy5Xm4ZiYQDj8sWft71zdk9K/view?usp=sharing'
 
 FIGURES = {
     '5': ('Caracterização estática', 'A varredura de subida e descida mostra a relação entre PWM e rotação.'),
@@ -194,14 +199,15 @@ def results_markdown(ctx, completed, figures):
 def deliverables_markdown(pdf, video, local_video, session_dir):
     videos = []
     if local_video:
-        videos.append('[Repositório](video.mp4)')
+        videos.append(f'[Baixar MP4]({REPOSITORY_VIDEO_URL})')
     if video:
         label = 'YouTube' if urlsplit(video).hostname in {'youtu.be', 'youtube.com', 'www.youtube.com'} else 'Online'
         videos.append(f'[{label}]({video})')
+    videos.append(f'[Google Drive]({DRIVE_VIDEO_URL})')
     return '\n'.join([
         '## 📦 Entregáveis', '',
         f'- [Relatório acadêmico em PDF]({pdf})' if pdf else '- Relatório em PDF ainda não incluído.',
-        ' · '.join(['- Vídeo de demonstração', *videos]) if videos else '- Link do vídeo ainda não informado.',
+        ' · '.join(['- Vídeo de demonstração', *videos]),
         '- Código-fonte da [aplicação](app/) e do [firmware](firmware/) · [Fonte do relatório em LaTeX](relatorio/relatorio.tex)',
         f'- [Dados, CSVs e figuras da execução]({session_dir}/)',
         f'- [Sessão para reprodução]({session_dir}/session.json)',

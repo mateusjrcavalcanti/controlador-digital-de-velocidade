@@ -95,7 +95,7 @@ Os links dos entregáveis aparecem no início do [README](../README.md). Os coma
 
 ## Distribuição
 
-O fluxo **Distribuição G2** executa manualmente no GitHub Actions ou ao enviar uma tag `v*`. O runner Ubuntu 24.04 x86_64 compila o aplicativo, o firmware STM32 e o relatório LaTeX. O artefato **digital-control-lab-g2** contém:
+O fluxo **Distribuição G2** executa ao publicar uma Release no GitHub, ao enviar uma tag `v*` ou por acionamento manual no GitHub Actions. O runner Ubuntu 24.04 x86_64 compila o aplicativo, o firmware STM32 e o relatório LaTeX. O artefato **digital-control-lab-g2** contém:
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -108,6 +108,6 @@ O fluxo **Distribuição G2** executa manualmente no GitHub Actions ou ao enviar
 
 O pacote do programa é distribuído em `.tar.gz` para preservar permissões e o layout das bibliotecas. No Linux compatível, execute `digital-control-lab-g2/digital-control-lab-g2` da pasta extraída. O aplicativo empacotado usa `$XDG_DATA_HOME/digital-control-lab-g2` ou `~/.local/share/digital-control-lab-g2` por padrão. `DATA_DIR` e `--data-dir` continuam disponíveis. A gravação pela interface usa o `dfu-util` instalado no sistema.
 
-Os artefatos ficam na página da execução do workflow. O modo manual pode criar um **rascunho de Release** em uma tag existente. Nessa opção, o workflow confere os vínculos do README para o PDF, a sessão FINAL e o vídeo e anexa os pacotes gerados a partir do commit da tag. A publicação do rascunho ocorre pela página de Releases do GitHub.
+Os artefatos ficam na página da execução do workflow. Ao publicar uma Release no GitHub, o workflow valida os vínculos do README para o PDF, a sessão FINAL e o vídeo, gera os pacotes a partir do commit da tag e anexa os arquivos que ainda faltam na Release. O modo manual também pode validar a entrega de uma tag existente e anexar os pacotes a um **rascunho de Release** para publicação posterior.
 
 Localmente, as dependências de empacotamento são instaladas com `.venv/bin/python -m pip install -r requirements-build.txt`. Em Linux x86_64, com a ferramenta ARM e a distribuição LaTeX configuradas, `make distribution` gera os mesmos arquivos em `dist/distribution/`. O pacote de fontes é gerado a partir do commit atual.

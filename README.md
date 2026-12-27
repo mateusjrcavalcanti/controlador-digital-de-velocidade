@@ -16,7 +16,7 @@ A **WeAct STM32H723VGT6** controla a velocidade do motor do kit **PICDEM Mechatr
 ## 📦 Entregáveis
 
 - [Relatório acadêmico em PDF](docs/results/relatorio.pdf)
-- Vídeo de demonstração · [Repositório](video.mp4) · [YouTube](https://youtu.be/VQgqhqfv-lw)
+- Vídeo de demonstração · [Baixar MP4](https://github.com/mateusjrcavalcanti/controlador-digital-de-velocidade/raw/refs/heads/main/video.mp4) · [YouTube](https://youtu.be/VQgqhqfv-lw) · [Google Drive](https://drive.google.com/file/d/1AnE7xqxrDy5Xm4ZiYQDj8sWft71zdk9K/view?usp=sharing)
 - Código-fonte da [aplicação](app/) e do [firmware](firmware/) · [Fonte do relatório em LaTeX](relatorio/relatorio.tex)
 - [Dados, CSVs e figuras da execução](docs/results/20261223T154811_1bce0577/)
 - [Sessão para reprodução](docs/results/20261223T154811_1bce0577/session.json)
