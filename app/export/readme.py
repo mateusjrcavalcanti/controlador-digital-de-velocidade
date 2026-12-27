@@ -1,4 +1,4 @@
-"""Update the results section of the repository README from a saved session."""
+"""Update the repository README deliverables and results from a saved session."""
 
 import argparse
 from dataclasses import replace
@@ -17,6 +17,8 @@ from app.export.figures import export_figures
 
 START = '<!-- EXPERIMENT_RESULTS_START -->'
 END = '<!-- EXPERIMENT_RESULTS_END -->'
+DELIVERABLES_START = '<!-- EXPERIMENT_DELIVERABLES_START -->'
+DELIVERABLES_END = '<!-- EXPERIMENT_DELIVERABLES_END -->'
 
 FIGURES = {
     '5': ('Caracterização estática', 'A varredura de subida e descida mostra a relação entre PWM e rotação.'),
@@ -59,7 +61,7 @@ def video_link(url):
     return quote(url, safe=":/?#[]@!$&'*+,;=%~-._")
 
 
-def results_markdown(ctx, completed, figures, pdf=None, video=None, session_dir=None):
+def results_markdown(ctx, completed, figures):
     parameters = ctx.parameters
     done = sum(ctx.steps.get(str(stage)) == 'done' for stage in range(1, len(TITLES) + 1))
     state = 'FINAL' if ctx.official else 'Sem marcação FINAL'
@@ -186,14 +188,24 @@ def results_markdown(ctx, completed, figures, pdf=None, video=None, session_dir=
         for stage, path in figures.items():
             title, explanation = FIGURES[stage]
             lines += [f'#### {title}', '', explanation, '', f'![{title}]({path})', '']
-    lines += ['### Entregáveis', '',
-              f'- [Relatório acadêmico em PDF]({pdf})' if pdf else '- Relatório em PDF ainda não incluído.',
-              f'- [Vídeo de demonstração]({video})' if video else '- Link do vídeo ainda não informado.',
-              '- Código-fonte da [aplicação](app/) e do [firmware](firmware/) · [Fonte do relatório em LaTeX](relatorio/relatorio.tex)', '']
-    if session_dir:
-        lines += [f'- [Dados, CSVs e figuras da execução]({session_dir}/)',
-                  f'- [Sessão para reprodução]({session_dir}/session.json)']
     return '\n'.join(lines).rstrip()
+
+
+def deliverables_markdown(pdf, video, local_video, session_dir):
+    videos = []
+    if local_video:
+        videos.append('[Repositório](video.mp4)')
+    if video:
+        label = 'YouTube' if urlsplit(video).hostname in {'youtu.be', 'youtube.com', 'www.youtube.com'} else 'Online'
+        videos.append(f'[{label}]({video})')
+    return '\n'.join([
+        '## 📦 Entregáveis', '',
+        f'- [Relatório acadêmico em PDF]({pdf})' if pdf else '- Relatório em PDF ainda não incluído.',
+        ' · '.join(['- Vídeo de demonstração', *videos]) if videos else '- Link do vídeo ainda não informado.',
+        '- Código-fonte da [aplicação](app/) e do [firmware](firmware/) · [Fonte do relatório em LaTeX](relatorio/relatorio.tex)',
+        f'- [Dados, CSVs e figuras da execução]({session_dir}/)',
+        f'- [Sessão para reprodução]({session_dir}/session.json)',
+    ])
 
 
 def update_readme(session=None, *, root=None, data_dir=None, pdf=None, video_url=None):
@@ -206,6 +218,12 @@ def update_readme(session=None, *, root=None, data_dir=None, pdf=None, video_url
         raise ValueError('O README precisa de um único par de marcadores de resultados na ordem esperada.')
     before, _, previous = original.partition(start)
     previous, _, after = previous.partition(end)
+    delivery_start = DELIVERABLES_START.encode()
+    delivery_end = DELIVERABLES_END.encode()
+    if (original.count(delivery_start) != 1 or original.count(delivery_end) != 1
+            or delivery_start not in before or delivery_end not in before
+            or before.index(delivery_start) > before.index(delivery_end)):
+        raise ValueError('O README precisa dos marcadores dos entregáveis antes dos resultados.')
     if data_dir is None:
         data_dir = os.environ.get('DATA_DIR') or root / 'experiments'
     store = RunStore(data_dir)
@@ -255,7 +273,12 @@ def update_readme(session=None, *, root=None, data_dir=None, pdf=None, video_url
         if selected.read_bytes() != session_bytes:
             raise ValueError('A sessão mudou durante a geração. Gere novamente após concluir a gravação.')
         newline = '\r\n' if b'\r\n' in original else '\n'
-        body = results_markdown(ctx, completed, figures, pdf_link, video, session_dir).replace('\n', newline)
+        body = results_markdown(ctx, completed, figures).replace('\n', newline)
+        deliverables = deliverables_markdown(pdf_link, video, (root / 'video.mp4').is_file(), session_dir)
+        deliverables = deliverables.replace('\n', newline)
+        before = (before.partition(delivery_start)[0] + delivery_start
+                  + (newline * 2 + deliverables + newline * 2).encode()
+                  + delivery_end + before.partition(delivery_end)[2])
         report = temporary / 'README.md'
         report.write_bytes(before + start + (newline * 2 + body + newline * 2).encode() + end + after)
         for relative, artifact in artifacts.items():

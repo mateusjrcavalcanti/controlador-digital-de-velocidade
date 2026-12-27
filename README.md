@@ -11,6 +11,18 @@ Trabalho final de **Sistemas de Controle II**, desenvolvido pelo **Grupo G2** do
 
 A **WeAct STM32H723VGT6** controla a velocidade do motor do kit **PICDEM Mechatronics**. A aplicação desktop em Python guia os ensaios, recebe a telemetria por USB CDC e registra os resultados da bancada.
 
+<!-- EXPERIMENT_DELIVERABLES_START -->
+
+## 📦 Entregáveis
+
+- [Relatório acadêmico em PDF](docs/results/relatorio.pdf)
+- Vídeo de demonstração · [Repositório](video.mp4) · [YouTube](https://youtu.be/VQgqhqfv-lw)
+- Código-fonte da [aplicação](app/) e do [firmware](firmware/) · [Fonte do relatório em LaTeX](relatorio/relatorio.tex)
+- [Dados, CSVs e figuras da execução](docs/results/20261223T154811_1bce0577/)
+- [Sessão para reprodução](docs/results/20261223T154811_1bce0577/session.json)
+
+<!-- EXPERIMENT_DELIVERABLES_END -->
+
 > [!IMPORTANT]
 > **O projeto foi feito e validado em hardware físico** (STM32H723 e PICDEM Mechatronics). Os resultados experimentais abaixo foram medidos na bancada. A [bancada virtual](docs/simulador.md) é um complemento, criado para que os integrantes sem acesso ao hardware pudessem contribuir. Ela não gerou nenhum dado experimental.
 
@@ -46,7 +58,7 @@ make relatorio
 make report DATA_DIR="/caminho/para/dados"
 ```
 
-`make relatorio` compila o [relatório acadêmico em LaTeX](relatorio/relatorio.tex) e atualiza o [PDF da entrega](docs/results/relatorio.pdf). A [seção de resultados do relatório](relatorio/resultados.tex) pode ser editada em LaTeX. `make report` exporta a sessão, os parâmetros, os CSVs e as figuras em `docs/results/<id-da-execução>/` e atualiza a seção de resultados do README. O valor padrão de `VIDEO_URL` fica no [Makefile](Makefile) e pode ser sobrescrito com `make report VIDEO_URL="https://endereco-do-video"`.
+`make relatorio` compila o [relatório acadêmico em LaTeX](relatorio/relatorio.tex) e atualiza o [PDF da entrega](docs/results/relatorio.pdf). A [seção de resultados do relatório](relatorio/resultados.tex) pode ser editada em LaTeX. `make report` exporta a sessão, os parâmetros, os CSVs e as figuras em `docs/results/<id-da-execução>/` e atualiza os entregáveis e os resultados do README. O valor padrão de `VIDEO_URL` fica no [Makefile](Makefile) e pode ser sobrescrito com `make report VIDEO_URL="https://endereco-do-video"`.
 
 `make report` seleciona a execução FINAL por padrão e aceita `ARGS="caminho/session.json"` para escolher uma sessão. O commit da entrega inclui o README e os arquivos descompactados em `docs/results/`. O workflow de distribuição gera `g2-dados.zip` e `g2-entrega.zip`. O alvo `make entrega` gera um ZIP apenas com os dados na pasta local de experimentos.
 
@@ -162,15 +174,6 @@ A telemetria mostra a transição de referência e a resposta durante o teste de
 As séries são alinhadas no início da atuação e comparadas no intervalo temporal comum.
 
 ![Comparação real × simulado](docs/results/20261223T154811_1bce0577/figures/21.png)
-
-### Entregáveis
-
-- [Relatório acadêmico em PDF](docs/results/relatorio.pdf)
-- [Vídeo de demonstração](https://youtu.be/VQgqhqfv-lw)
-- Código-fonte da [aplicação](app/) e do [firmware](firmware/) · [Fonte do relatório em LaTeX](relatorio/relatorio.tex)
-
-- [Dados, CSVs e figuras da execução](docs/results/20261223T154811_1bce0577/)
-- [Sessão para reprodução](docs/results/20261223T154811_1bce0577/session.json)
 
 <!-- EXPERIMENT_RESULTS_END -->
 

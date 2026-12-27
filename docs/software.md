@@ -91,7 +91,7 @@ A marcação **FINAL** indica que as 22 etapas foram concluídas e que o modelo,
 
 Os alvos de exportação usam a referência FINAL quando nenhum caminho de sessão é informado. Um caminho explícito permite apresentar também uma sessão parcial com resultados disponíveis. `make report` atualiza a seção de resultados do README e grava `session.json`, `manifest.json`, `parameters.json`, `raw/` e `figures/` em `docs/results/<id-da-execução>/`. Esses arquivos entram descompactados no commit. O alvo `make entrega` gera um ZIP com os dados em `DATA_DIR/deliveries/`.
 
-Os links e os comandos para reunir os entregáveis aparecem na seção de resultados do [README](../README.md).
+Os links dos entregáveis aparecem no início do [README](../README.md). Os comandos de geração e exportação estão na seção [Resultados e entrega](../README.md#-resultados-e-entrega).
 
 ## Distribuição
 

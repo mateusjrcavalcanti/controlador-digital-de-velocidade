@@ -12,13 +12,17 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from app.export.bundle import export_bundle
-from app.export.readme import END, START
+from app.export.readme import DELIVERABLES_END, DELIVERABLES_START, END, START
 
 
 def academic_files(root, require_complete):
     readme = (root / 'README.md').read_text(encoding='utf-8')
-    section = readme.partition(START)[2].partition(END)[0]
-    linked = dict.fromkeys(re.findall(r'\]\((docs/results/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]+)\)', section))
+    deliverables = readme.partition(DELIVERABLES_START)[2].partition(DELIVERABLES_END)[0]
+    results = readme.partition(START)[2].partition(END)[0]
+    linked = dict.fromkeys(re.findall(
+        r'\]\((docs/results/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]+)\)',
+        deliverables + '\n' + results,
+    ))
     files = [root / path for path in linked]
     missing = [path.name for path in files if not path.is_file()]
     if missing:
@@ -29,7 +33,7 @@ def academic_files(root, require_complete):
         raise ValueError('O README deve vincular uma única sessão experimental.')
     session = next(iter(sessions), None)
     if require_complete:
-        video = re.search(r'\[Vídeo de demonstração\]\(https?://[^\s)]+\)', section)
+        video = re.search(r'\[(?:YouTube|Online)\]\(https?://[^\s)]+\)', deliverables)
         if not (session and any(path.suffix == '.pdf' for path in files) and video):
             raise ValueError('A entrega final precisa do PDF, da sessão FINAL e do link do vídeo no README.')
     if session:
